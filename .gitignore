@@ -1,0 +1,141 @@
+
+# =====================================
+# Java
+# =====================================
+*.class
+*.jar
+*.war
+*.ear
+*.log
+
+# =====================================
+# Eclipse / STS3
+# =====================================
+.project
+.classpath
+.settings/
+.metadata/
+.springBeans
+.sts4-cache/
+
+# =====================================
+# Build Output
+# =====================================
+target/
+build/
+bin/
+out/
+
+# =====================================
+# Gradle
+# =====================================
+.gradle/
+gradle-app.setting
+
+# =====================================
+# Maven
+# =====================================
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+
+# =====================================
+# OS
+# =====================================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# STS Workspace Servers
+/Servers/
+/Servers1/
+/Servers2/
+
+# Eclipse Workspace Metadata
+/.metadata/
+
+# =====================================
+# IDE
+# =====================================
+.idea/
+*.iml
+.vscode/
+
+# =====================================
+# Logs & Temporary Files
+# =====================================
+logs/
+temp/
+tmp/
+*.tmp
+*.swp
+*.bak
+
+# =====================================
+# Environment / Secrets
+# =====================================
+.env
+.env.*
+!.env.example
+
+# =====================================
+# Local Configuration
+# =====================================
+application-local.properties
+application-local.yml
+
+
+# =====================================
+# Eclipse / STS Workspace
+# =====================================
+.metadata/
+RemoteSystemsTempFiles/
+Servers/
+.metadata_server/
+.recommenders/
+
+# =====================================
+# Eclipse Server / Tomcat
+# =====================================
+Servers/
+server/
+servers/
+tmp/
+work/
+logs/
+catalina.out
+
+# =====================================
+# Eclipse Workspace Settings
+# =====================================
+.metadata/**
+*.launch
+*.runtime
+*.prefs
+
+# =====================================
+# Eclipse Deployment / Publishing
+# =====================================
+.publish/
+.reload
+.deployables/
+wtpwebapps/
+
+# Eclipse Server
+/Servers/
+/Servers/**
+Servers/
+
+/Servers*/
+
+# Eclipse Servers
+/Servers/
+
+# Tomcat
+Servers/**/tomcat*/
+Servers/**/work/
+Servers/**/temp/
+Servers/**/logs/
+Servers/**/webapps/
