@@ -6,6 +6,7 @@ public class MemberDto {
 	private String m_pw;
 	private String m_mail;
 	private String m_phone;
+	
 	public String getM_id() {
 		return m_id;
 	}
@@ -30,7 +31,5 @@ public class MemberDto {
 	public void setM_phone(String m_phone) {
 		this.m_phone = m_phone;
 	}
-	
-	
 	
 }

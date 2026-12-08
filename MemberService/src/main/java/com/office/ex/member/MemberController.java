@@ -7,11 +7,11 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
 public class MemberController {
-	
+
 	@Autowired
 	MemberService memberService;
-
-	//회원 가입 양식
+	
+	// 회원 가입 양식
 	@RequestMapping("/signup")
 	public String signUp() {
 		return "sign_up";
@@ -27,23 +27,26 @@ public class MemberController {
 			) {
 		
 		System.out.println("m_id: " + m_id);
+		System.out.println("m_pw: " + m_pw);
+		System.out.println("m_mail: " + m_mail);
+		System.out.println("m_phone: " + m_phone);
 		
 		return "sign_up_ok";
 	}
 	*/
-		
+	
+	
 	@RequestMapping("/signUpConfirm")
 	public String signUpConfirm(MemberDto memberDto) {
 		
-		/*
-		System.out.println(memberDto.getM_id());
-		System.out.println(memberDto.getM_pw());
-		System.out.println(memberDto.getM_mail());
-		System.out.println(memberDto.getM_phone());
-		*/
+//		System.out.println(memberDto.getM_id());
+//		System.out.println(memberDto.getM_pw());
+//		System.out.println(memberDto.getM_mail());
+//		System.out.println(memberDto.getM_phone());
 		
 		memberService.signUpConfirm(memberDto);
 		
 		return "sign_up_ok";
 	}
+	
 }
