@@ -5,36 +5,47 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class AdminMemberService {
+
+	final private String CLASS_NAME = "[AdminMemberService] ";
 	
 	@Autowired
-	AdminMemberDao adminMemberDao;
+	final private AdminMemberDao adminMemberDao;
 	
-	final private String CLASS_NAME = "[AdminMemberService] ";
-
+	final static public int ADMIN_ACCOUNT_ALREADY_EXIST = 0;
+	final static public int ADMIN_ACCOUNT_CREATE_SUCCESS = 1;
+	final static public int ADMIN_ACCOUNT_CREATE_FAIL = -1;
+	
+	public AdminMemberService(AdminMemberDao adminMemberDao) {
+		this.adminMemberDao = adminMemberDao;
+	}
+	
 	public int createAccountConfirm(AdminMemberDto adminMemberDto) {
 		System.out.println(CLASS_NAME.concat("createAccountConfirm()"));
 		
 		// 아이디 중복 체크
-		   boolean isMember = adminMemberDao.isAdminMember(adminMemberDto.getA_m_id());
-				
-		   int result = 0;
-				
+		boolean isMember = adminMemberDao.isAdminMember(adminMemberDto.getA_m_id());
+		
+		int result = 0;
+		
 		// 회원 가입
-		   if (!isMember) {
-				result = adminMemberDao.insertAdminAccount(adminMemberDto);
-					
-				if (result > 0) {
-					System.out.println("CREATE ADMIN ACCOUNT SUCCESS!!");
-				} else {
-					System.out.println("CREATE ADMIN ACCOUNT FAIL!!");
-				}
-					
-			} else {
-				System.out.println("ADMIN ACCOUNT ALREADY EXIST!!");
-					
-			}
+		if (!isMember) {
+			result = adminMemberDao.insertAdminAccount(adminMemberDto);
+			
+			if (result > 0) {
+				System.out.println("CREATE ADMIN ACCOUNT SUCCESS!!");
+				return ADMIN_ACCOUNT_CREATE_SUCCESS;
 				
-				return result;
+			} else {
+				System.out.println("CREATE ADMIN ACCOUNT FAIL!!");
+				return ADMIN_ACCOUNT_CREATE_FAIL;
+			}
+			
+		} else {
+			System.out.println("ADMIN ACCOUNT ALREADY EXIST!!");
+			return ADMIN_ACCOUNT_ALREADY_EXIST;
+			
+		}
+		
 	}
 
 }
