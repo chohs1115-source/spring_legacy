@@ -209,19 +209,20 @@ public class AdminMemberController {
 	public String findPasswordForm() {
 		System.out.println(CLASS_NAME.concat("findPasswordForm()"));
 		
-		String nextPage="admin/member/find_password_form";
+		String nextPage = "admin/member/find_password_form";
 		
 		return nextPage;
+		
 	}
 	
 	/*
 	 * 비밀번호 찾기 확인
 	 */
 	@PostMapping("/findPasswordConfirm")
-	public String findPasswordForm(AdminMemberDto adminMemberDto) {
+	public String findPasswordConfirm(AdminMemberDto adminMemberDto) {
 		System.out.println(CLASS_NAME.concat("findPasswordConfirm()"));
 		
-		String nextPage="admin/member/find_password_ok";
+		String nextPage = "admin/member/find_password_ok";
 		
 		int result = adminMemberService.findPasswordConfirm(adminMemberDto);
 		
@@ -230,6 +231,7 @@ public class AdminMemberController {
 		}
 		
 		return nextPage;
+		
 	}
 	
 }
