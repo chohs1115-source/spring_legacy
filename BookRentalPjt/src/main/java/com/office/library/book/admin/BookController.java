@@ -1,9 +1,14 @@
 package com.office.library.book.admin;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.multipart.MultipartFile;
+
+import com.office.library.book.BookDto;
 
 @Controller
 @RequestMapping("/book/admin")
@@ -13,6 +18,7 @@ public class BookController {
 
 	final private BookService bookService;
 	
+	@Autowired
 	public BookController(BookService bookService) {
 		this.bookService = bookService;
 	}
@@ -33,8 +39,10 @@ public class BookController {
 	 * 도서 등록 확인
 	 */
 	@PostMapping("/registerBookConfirm")
-	public String registerBookConfirm() {
-		System.out.println(CLASS_NAME.concat("registerBookConfirm()"));
+	public String registerBookConfirm(
+			BookDto bookDto,
+			@RequestParam("file") MultipartFile file) {
+		System.out.println(CLASS_NAME.concat("registerBookForm()"));
 		
 		String nextPage = "admin/book/register_book_form_ok";
 		

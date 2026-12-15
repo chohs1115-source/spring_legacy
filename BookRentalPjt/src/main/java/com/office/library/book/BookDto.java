@@ -18,8 +18,10 @@ public class BookDto {
 	public BookDto() {
 	}
 
-	public BookDto(String b_thumbnail, String b_name, String b_author, String b_publisher, String b_publish_year,
-			String b_isbn, String b_call_number, String b_rental_number, int b_rental_able) {
+	public BookDto(int b_no, String b_thumbnail, String b_name, String b_author, String b_publisher,
+			String b_publish_year, String b_isbn, String b_call_number, String b_rental_number, int b_rental_able,
+			String b_reg_date, String b_mod_date) {
+		this.b_no = b_no;
 		this.b_thumbnail = b_thumbnail;
 		this.b_name = b_name;
 		this.b_author = b_author;
@@ -28,6 +30,22 @@ public class BookDto {
 		this.b_isbn = b_isbn;
 		this.b_call_number = b_call_number;
 		this.b_rental_number = b_rental_number;
+		this.b_rental_able = b_rental_able;
+		this.b_reg_date = b_reg_date;
+		this.b_mod_date = b_mod_date;
+	}
+
+
+
+	public BookDto(String b_thumbnail, String b_name, String b_author, String b_publisher, String b_publish_year,
+			String b_isbn, String b_call_number, int b_rental_able) {
+		this.b_thumbnail = b_thumbnail;
+		this.b_name = b_name;
+		this.b_author = b_author;
+		this.b_publisher = b_publisher;
+		this.b_publish_year = b_publish_year;
+		this.b_isbn = b_isbn;
+		this.b_call_number = b_call_number;
 		this.b_rental_able = b_rental_able;
 	}
 
