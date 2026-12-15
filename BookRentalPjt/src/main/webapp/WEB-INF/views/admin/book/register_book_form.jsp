@@ -33,18 +33,18 @@
 					method="POST"
 					enctype="multipart/form-data">
 					
-					<input type="text", name="b_name" placeholder="Input book name"><br>
-					<input type="text", name="b_author" placeholder="Input book author"><br>
-					<input type="text", name="b_publisher" placeholder="Input book publisher"><br>
-					<input type="text", name="b_publish_year" placeholder="Input book publish year"><br>
-					<input type="text", name="b_isbn" placeholder="Input book isbn"><br>
-					<input type="text", name="b_call_number" placeholder="Input book call_number"><br>
+					<input type="text" name="b_name" placeholder="Input book name"><br>
+					<input type="text" name="b_author" placeholder="Input book author"><br>
+					<input type="text" name="b_publisher" placeholder="Input book publisher"><br>
+					<input type="text" name="b_publish_year" placeholder="Input book publish year"><br>
+					<input type="text" name="b_isbn" placeholder="Input book ISBN"><br>
+					<input type="text" name="b_call_number" placeholder="Input book call_number"><br>
 					<select name="b_rental_able">
 						<option value="">SELECT BOOK RENTAL ABLE</option>
 						<option value="0">UNABLE</option>
 						<option value="1">ABLE</option>
 					</select><br>
-					<input type="file", name="file"><br>
+					<input type="file" name="file"><br>
 					<input type="button" value="register book" onclick="registerBookForm();">
 					<input type="reset" value="reset">
 					
