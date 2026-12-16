@@ -1,16 +1,127 @@
 package com.office.library.book.admin;
 
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
+
+import com.office.library.book.BookDto;
 
 @Repository
 public class BookDao {
 
-	final private String CLASS_NAME = "[BookDao]";
+	final private String CLASS_NAME = "[BookDao] ";
 	
 	final private JdbcTemplate jdbcTemplate;
 	
 	public BookDao(JdbcTemplate jdbcTemplate) {
 		this.jdbcTemplate = jdbcTemplate;
+		
 	}
+
+	public boolean inISBN(String b_isbn) {
+		System.out.println(CLASS_NAME.concat("inISBN()"));
+		
+		String sql =  "select count(*) from tbl_book "
+					+ "where b_isbn = ?";
+		
+		int result = jdbcTemplate.queryForObject(sql, Integer.class, b_isbn);
+		
+		return result > 0 ? true : false;
+
+	}
+
+	public int insertNewBook(BookDto bookDto) {
+		System.out.println(CLASS_NAME.concat("insertNewBook()"));
+		
+		List<String> args = new ArrayList<String>();
+		
+		String sql = "insert into tbl_book(";
+		if (bookDto.getB_thumbnail() != null) {
+			sql += "b_thumbnail, ";
+			args.add(bookDto.getB_thumbnail());
+			
+		}
+		
+		sql += "b_name, ";
+		args.add(bookDto.getB_name());
+		
+		sql += "b_author, ";
+		args.add(bookDto.getB_author());
+		
+		sql += "b_publisher, ";
+		args.add(bookDto.getB_publisher());
+		
+		sql += "b_publish_year, ";
+		args.add(bookDto.getB_publish_year());
+		
+		sql += "b_isbn, ";
+		args.add(bookDto.getB_isbn());
+		
+		sql += "b_call_number, ";
+		args.add(bookDto.getB_call_number());
+		
+		sql += "b_rental_able) ";
+		// args.add(String.valueOf(bookDto.getB_rental_able()));
+		args.add(Integer.toString(bookDto.getB_rental_able()));
+		
+		if (bookDto.getB_thumbnail() != null) {
+			sql += "values(?, ?, ?, ?, ?, ?, ?, ?)";
+			
+		} else {
+			sql += "values(?, ?, ?, ?, ?, ?, ?)";
+			
+		}
+		
+		int result = -1;
+		try {
+			
+			result = jdbcTemplate.update(sql, args.toArray());
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+			
+		}
+		
+		return result;
+		
+	}
+
+	public List<BookDto> selectBooksByBName(String b_name) {
+		System.out.println(CLASS_NAME.concat("selectBooksByBName()"));
+		
+		String sql =  "select * from tbl_book "
+					+ "where b_name like = ? "
+					+ "order by b_no DESC";
+		
+		List<BookDto> bookDtos = null;
+		try {
+			
+			bookDtos = jdbcTemplate.query(sql, new RowMapper<BookDto>() {
+
+				@Override
+				public BookDto mapRow(ResultSet rs, int rowNum) throws SQLException {
+					
+					BookDto bookDto = new BookDto();
+					
+					bookDto.setB_no(rs.getInt("b_no"));
+					
+					
+					return null;
+				}
+				
+			}, "%" + b_name + "%");
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+			
+		}
+		
+		return null;
+	}
+	
 }
