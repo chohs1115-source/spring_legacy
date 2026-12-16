@@ -44,12 +44,13 @@
 								<c:url value='/book/admin/bookDetail' var='detail_url'>
 									<c:param name="b_no" value='${item.b_no}' />
 								</c:url>
-								<a href="${detail_url}">${item.b_name}</a></td>
+								<a href="${detail_url}">${item.b_name}</a>
+								</td>
 								<td>${item.b_author}</td>
 								<td>${item.b_publisher}</td>
 								<td>${item.b_publish_year}</td>
 								<td>${item.b_isbn}</td>
-								<td>${item.b_call_number}</td>
+								<td>${item.b_call_number}청구기호</td>
 								<td>
 								<c:choose>
 									<c:when test="${item.b_rental_able eq '0'}">대출 중</c:when>
