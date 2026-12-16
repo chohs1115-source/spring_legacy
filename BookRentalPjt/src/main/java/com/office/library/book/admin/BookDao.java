@@ -1,10 +1,12 @@
 package com.office.library.book.admin;
 
+import java.beans.BeanProperty;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
@@ -91,6 +93,7 @@ public class BookDao {
 		
 	}
 
+	/*
 	public List<BookDto> selectBooksByBName(String b_name) {
 		System.out.println(CLASS_NAME.concat("selectBooksByBName()"));
 		
@@ -106,12 +109,22 @@ public class BookDao {
 				@Override
 				public BookDto mapRow(ResultSet rs, int rowNum) throws SQLException {
 					
-					BookDto bookDto = new BookDto();
+					   BookDto bookDto = new BookDto();
 					
-					bookDto.setB_no(rs.getInt("b_no"));
+					   bookDto.setB_no(rs.getInt("b_no"));
+		               bookDto.setB_thumbnail(rs.getString("b_thumbnail"));
+		               bookDto.setB_name(rs.getString("b_name"));
+		               bookDto.setB_author(rs.getString("b_author"));
+		               bookDto.setB_publisher(rs.getString("b_publisher"));
+		               bookDto.setB_publish_year(rs.getString("b_publish_year"));
+		               bookDto.setB_isbn(rs.getString("b_isbn"));
+		               bookDto.setB_call_number(rs.getString("b_call_number"));
+		               bookDto.setB_rental_able(rs.getInt("b_rental_able"));
+		               bookDto.setB_reg_date(rs.getString("b_reg_date"));
+		               bookDto.setB_mod_date(rs.getString("b_mod_date"));
 					
 					
-					return null;
+					return bookDto;
 				}
 				
 			}, "%" + b_name + "%");
@@ -121,7 +134,29 @@ public class BookDao {
 			
 		}
 		
-		return null;
+		return bookDtos.size() > 0 ? bookDtos : null;
+	}
+	*/
+	
+	public List<BookDto> selectBooksByBName(String b_name) {
+		System.out.println(CLASS_NAME.concat("selectBooksByBName()"));
+		
+		String sql =  "select * from tbl_book "
+					+ "where b_name like ? "
+					+ "order by b_no DESC";
+		
+		List<BookDto> bookDtos = new ArrayList<BookDto>();
+		try {
+			
+			RowMapper<BookDto> rowMapper = BeanPropertyRowMapper.newInstance(BookDto.class);
+			bookDtos = jdbcTemplate.query(sql, rowMapper, "%" + b_name + "%");
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+			
+		}
+		
+		return bookDtos.size() > 0 ? bookDtos : null;
 	}
 	
 }

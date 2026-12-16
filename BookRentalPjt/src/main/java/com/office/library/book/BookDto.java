@@ -93,7 +93,7 @@ public class BookDto {
 		return b_publish_year;
 	}
 
-	public void setB_publisher_year(String b_publish_year) {
+	public void setB_publish_year(String b_publish_year) {
 		this.b_publish_year = b_publish_year;
 	}
 
