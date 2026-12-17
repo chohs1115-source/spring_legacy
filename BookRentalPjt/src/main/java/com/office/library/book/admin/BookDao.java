@@ -109,22 +109,22 @@ public class BookDao {
 				@Override
 				public BookDto mapRow(ResultSet rs, int rowNum) throws SQLException {
 					
-					   BookDto bookDto = new BookDto();
+					BookDto bookDto = new BookDto();
 					
-					   bookDto.setB_no(rs.getInt("b_no"));
-		               bookDto.setB_thumbnail(rs.getString("b_thumbnail"));
-		               bookDto.setB_name(rs.getString("b_name"));
-		               bookDto.setB_author(rs.getString("b_author"));
-		               bookDto.setB_publisher(rs.getString("b_publisher"));
-		               bookDto.setB_publish_year(rs.getString("b_publish_year"));
-		               bookDto.setB_isbn(rs.getString("b_isbn"));
-		               bookDto.setB_call_number(rs.getString("b_call_number"));
-		               bookDto.setB_rental_able(rs.getInt("b_rental_able"));
-		               bookDto.setB_reg_date(rs.getString("b_reg_date"));
-		               bookDto.setB_mod_date(rs.getString("b_mod_date"));
-					
+				    bookDto.setB_no(rs.getInt("b_no"));
+	                bookDto.setB_thumbnail(rs.getString("b_thumbnail"));
+	                bookDto.setB_name(rs.getString("b_name"));
+	                bookDto.setB_author(rs.getString("b_author"));
+	                bookDto.setB_publisher(rs.getString("b_publisher"));
+	                bookDto.setB_publish_year(rs.getString("b_publish_year"));
+	                bookDto.setB_isbn(rs.getString("b_isbn"));
+	                bookDto.setB_call_number(rs.getString("b_call_number"));
+	                bookDto.setB_rental_able(rs.getInt("b_rental_able"));
+	                bookDto.setB_reg_date(rs.getString("b_reg_date"));
+	                bookDto.setB_mod_date(rs.getString("b_mod_date"));
 					
 					return bookDto;
+					
 				}
 				
 			}, "%" + b_name + "%");
@@ -135,6 +135,7 @@ public class BookDao {
 		}
 		
 		return bookDtos.size() > 0 ? bookDtos : null;
+		
 	}
 	*/
 	
@@ -157,9 +158,11 @@ public class BookDao {
 		}
 		
 		return bookDtos.size() > 0 ? bookDtos : null;
+		
 	}
 
-	public BookDto selectBooksByBName(int b_no) {
+	public BookDto selectBookByBNo(int b_no) {
+		System.out.println(CLASS_NAME.concat("selectBookByBNo()"));
 		
 		String sql = "select * from tbl_book where b_no = ?";
 		
@@ -168,8 +171,7 @@ public class BookDao {
 		try {
 			
 			RowMapper<BookDto> rowMapper = BeanPropertyRowMapper.newInstance(BookDto.class);
-			bookDtos = jdbcTemplate.query(sql, rowMapper, "%" + b_no + "%");		
-			
+			bookDtos = jdbcTemplate.query(sql, rowMapper, b_no);
 			
 		} catch (Exception e) {
 			e.printStackTrace();
@@ -177,6 +179,57 @@ public class BookDao {
 		}
 		
 		return bookDtos.size() > 0 ? bookDtos.get(0) : null;
+		
+	}
+
+	public int updateBook(BookDto bookDto) {
+		System.out.println(CLASS_NAME.concat("updateBook()"));
+		
+		List<String> args = new ArrayList<String>();
+		
+		String sql = "update tbl_book set ";
+		if (bookDto.getB_thumbnail() != null) {
+			sql += "b_thumbnail = ?, ";
+			args.add(bookDto.getB_thumbnail());
+			
+		}
+		
+		sql += "b_name = ?, ";
+		args.add(bookDto.getB_name());
+		
+		sql += "b_author = ?, ";
+		args.add(bookDto.getB_author());
+		
+		sql += "b_publisher = ?, ";
+		args.add(bookDto.getB_publisher());
+		
+		sql += "b_publish_year = ?, ";
+		args.add(bookDto.getB_publish_year());
+		
+		sql += "b_isbn = ?, ";
+		args.add(bookDto.getB_isbn());
+		
+		sql += "b_call_number = ?, ";
+		args.add(bookDto.getB_call_number());
+		
+		sql += "b_rental_able = ? ";
+		args.add(Integer.toString(bookDto.getB_rental_able()));
+		
+		sql += "where b_no = ?";
+		args.add(Integer.toString(bookDto.getB_no()));
+		
+		int result = -1;
+		try {
+			
+			result = jdbcTemplate.update(sql, args.toArray());
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+			
+		}
+		
+		return result;
+		
 	}
 	
 	
