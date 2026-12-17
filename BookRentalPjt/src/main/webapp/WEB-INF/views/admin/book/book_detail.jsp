@@ -11,6 +11,8 @@
 
 <link href="<c:url value='/resources/css/admin/book_detail.css' />" rel="stylesheet" type="text/css">
 
+<jsp:include page="../include/book_detail_js.jsp" />
+
 </head>
 <body>
 
@@ -27,14 +29,7 @@
 			<div class="book_detail">
 				<ul>
 					<li>
-						 <img src="${pageContext.request.contextPath}/libraryUploadImg/${bookDto.b_thumbnail}">
-						 <p>썸네일 파일명: ${bookDto.b_thumbnail}</p>
-						 <p>도서 번호: ${bookDto.b_no}</p>
-						 <p>bookDto : ${bookDto}</p>
-						 <p>도서번호 : ${bookDto.b_no}</p>
-						 <p>도서명 : ${bookDto.b_name}</p>
-						 <p>파일명 : ${bookDto.b_thumbnail}</p>
-						 <%-- <img src="<c:url value='/libraryUploadImg/${bookDto.b_thumbnail}' />"> --%>
+						 <img src="<c:url value='/libraryUploadImg/${bookDto.b_thumbnail}' />">
 					</li>
 					<li>
 						<table>
@@ -95,7 +90,7 @@
 				<c:url value='/book/admin/deleteBookConfirm' var='delete_url'>
 					<c:param name="b_no" value='${bookDto.b_no}'/>
 				</c:url>
-				<a class="delete_book_button" href="${delete_url}">도서삭제</a>
+				<a class="delete_book_button" href="#none" onclick="deleteBook(${bookDto.b_no});">도서삭제</a>
 				
 			</div>
 			
