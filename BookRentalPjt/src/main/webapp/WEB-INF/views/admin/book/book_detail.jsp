@@ -27,7 +27,14 @@
 			<div class="book_detail">
 				<ul>
 					<li>
-						<img src="<c:url value='/libraryUploadImg/${bookDto.b_thumbnail}' />">
+						 <img src="${pageContext.request.contextPath}/libraryUploadImg/${bookDto.b_thumbnail}">
+						 <p>썸네일 파일명: ${bookDto.b_thumbnail}</p>
+						 <p>도서 번호: ${bookDto.b_no}</p>
+						 <p>bookDto : ${bookDto}</p>
+						 <p>도서번호 : ${bookDto.b_no}</p>
+						 <p>도서명 : ${bookDto.b_name}</p>
+						 <p>파일명 : ${bookDto.b_thumbnail}</p>
+						 <%-- <img src="<c:url value='/libraryUploadImg/${bookDto.b_thumbnail}' />"> --%>
 					</li>
 					<li>
 						<table>
@@ -52,15 +59,11 @@
 								<td>${bookDto.b_isbn}</td>
 							</tr>
 							<tr>
-								<td>도서명</td>
-								<td>${bookDto.b_name}</td>
-							</tr>
-							<tr>
 								<td>청구기호</td>
 								<td>${bookDto.b_call_number}</td>
 							</tr>
 							<tr>
-								<td>대출 가능</td>
+								<td>대출가능</td>
 								<td>
 								<c:choose>
 									<c:when test="${bookDto.b_rental_able eq '0'}">대출중</c:when>
@@ -100,7 +103,6 @@
 	</section>
 	
 	<jsp:include page="../../include/footer.jsp" />
-
 
 </body>
 </html>

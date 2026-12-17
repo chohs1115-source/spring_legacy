@@ -30,21 +30,21 @@
 				<form 
 					action="<c:url value='/book/admin/modifyBookConfirm'/>" 
 					name="modify_book_form" 
-					method="POST"
+					method="POST" 
 					enctype="multipart/form-data">
 					
 					<input type="hidden" name="b_no" value="${bookDto.b_no}">
 					
 					<input type="text" name="b_name" value="${bookDto.b_name}" placeholder="Input book name"><br>
 					<input type="text" name="b_author" value="${bookDto.b_author}" placeholder="Input book author"><br>
-					<input type="text" name="b_publisher" value="${bookDto.b_publisher}"  placeholder="Input book publisher"><br>
+					<input type="text" name="b_publisher" value="${bookDto.b_publisher}" placeholder="Input book publisher"><br>
 					<input type="text" name="b_publish_year" value="${bookDto.b_publish_year}" placeholder="Input book publish year"><br>
 					<input type="text" name="b_isbn" value="${bookDto.b_isbn}" placeholder="Input book ISBN"><br>
-					<input type="text" name="b_call_number" value="${bookDto.b_call_number}" placeholder="Input book call_number"><br>
+					<input type="text" name="b_call_number" value="${bookDto.b_call_number}" placeholder="Input book call number"><br>
 					<select name="b_rental_able">
 						<option value="">SELECT BOOK RENTAL ABLE</option>
-						<option value="0" <c:if test="${bookDto.b_rental_able eq 0}"> selected</c:if>>UNABLE</option>
-						<option value="1" <c:if test="${bookDto.b_rental_able eq 1}"> selected</c:if>>ABLE</option>
+						<option value="0" <c:if test="${bookDto.b_rental_able eq '0'}"> selected </c:if>>UNABLE</option>
+						<option value="1" <c:if test="${bookDto.b_rental_able eq '1'}"> selected </c:if>>ABLE</option>
 					</select><br>
 					<input type="file" name="file"><br>
 					<input type="button" value="modify book" onclick="modifyBookForm();">
@@ -57,7 +57,6 @@
 	</section>
 	
 	<jsp:include page="../../include/footer.jsp" />
-
 
 </body>
 </html>

@@ -19,8 +19,8 @@ import com.office.library.book.admin.util.UploadFileService;
 @RequestMapping("/book/admin")
 public class BookController {
 	
-	final private String CLASS_NAME = "[BookController]";
-
+	final private String CLASS_NAME = "[BookController] ";
+	
 	final private BookService bookService;
 	final private UploadFileService uploadFileService;
 	
@@ -28,6 +28,7 @@ public class BookController {
 	public BookController(BookService bookService, UploadFileService uploadFileService) {
 		this.bookService = bookService;
 		this.uploadFileService = uploadFileService;
+		
 	}
 	
 	/*
@@ -40,16 +41,17 @@ public class BookController {
 		String nextPage = "admin/book/register_book_form";
 		
 		return nextPage;
+		
 	}
 	
 	/*
 	 * 도서 등록 확인
 	 */
 	@PostMapping("/registerBookConfirm")
-	public String registerBookForm(
-			BookDto bookDto,
+	public String registerBookConfirm(
+			BookDto bookDto, 
 			@RequestParam("file") MultipartFile file) {
-		System.out.println(CLASS_NAME.concat("registerBookForm()"));
+		System.out.println(CLASS_NAME.concat("registerBookConfirm()"));
 		
 		String nextPage = "admin/book/register_book_ok";
 		
@@ -64,7 +66,7 @@ public class BookController {
 		
 		// to Service
 		int result = bookService.registerBookConfirm(bookDto);
-				
+		
 		if (result == BookService.BOOK_ISBN_ALREADY_EXIST 
 				||
 			result == BookService.BOOK_REGISTER_FAIL) {
@@ -72,6 +74,7 @@ public class BookController {
 		}
 		
 		return nextPage;
+		
 	}
 	
 	/*
@@ -89,13 +92,14 @@ public class BookController {
 		model.addAttribute("bookDtos", bookDtos);
 		
 		return nextPage;
+		
 	}
 	
 	/*
 	 * 도서 상세 확인
 	 */
 	@GetMapping("/bookDetail")
-	public String bookDetail(@RequestParam int b_no) {
+	public ModelAndView bookDetail(@RequestParam int b_no, Model model) {
 		System.out.println(CLASS_NAME.concat("bookDetail()"));
 		
 		String nextPage = "admin/book/book_detail";
@@ -106,7 +110,8 @@ public class BookController {
 		modelAndView.setViewName(nextPage);
 		modelAndView.addObject("bookDto", bookDto);
 		
-		return nextPage;
+		return modelAndView;
+		
 	}
 	
 	/*
@@ -154,8 +159,18 @@ public class BookController {
 		}
 		
 		return nextPage;
-
+		
 	}
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
 	
 	
 	

@@ -9,7 +9,7 @@ import com.office.library.book.BookDto;
 
 @Service
 public class BookService {
-	
+
 	final private String CLASS_NAME = "[BookService] ";
 	
 	final static public int BOOK_ISBN_ALREADY_EXIST = 0;	// 이미 등록된 도서
@@ -26,7 +26,7 @@ public class BookService {
 		this.bookDao = bookDao;
 		
 	}
-	
+
 	public int registerBookConfirm(BookDto bookDto) {
 		System.out.println(CLASS_NAME.concat("registerBookConfirm()"));
 		
@@ -85,5 +85,4 @@ public class BookService {
 	}
 	
 	
-
 }
