@@ -1,19 +1,5 @@
 package com.office.library.user.member;
 
-//import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
+public interface UserMemberService {
 
-@Service
-public class UserMemberService {
-
-	final private String CLASS_NAME = "[UserMemberService]";
-	
-	final private UserMemberDao userMemberDao;
-	
-	// @Autowired
-	public UserMemberService(UserMemberDao userMemberDao) {
-		this.userMemberDao = userMemberDao;
-	}
-	
-	
 }

@@ -1,11 +1,13 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+
 <!DOCTYPE html>
 <html>
 <head>
 <meta charset="UTF-8">
 <jsp:include page="../include/title.jsp" />
+
 <link href="<c:url value='/resources/css/user/home.css' />" rel="stylesheet" type="text/css">
 </head>
 <body>
@@ -19,7 +21,7 @@
 		<div id="section_wrap">
 		
 			<div class="banners">
-				<div class="Large_banner">
+				<div class="large_banner">
 					<a href="#none"><img src="<c:url value='/resources/img/user/large_banner.jpg' />"></a>
 				</div>
 				
