@@ -11,7 +11,9 @@
        		class="com.zaxxer.hikari.HikariDataSource" 
        		destroy-method="close">
        
-       		<!-- MySQL 연결 정보 -->
+       <!-- MySQL 연결 정보 -->
+       		<!-- Local for Windows -->
+       		<!--  
        		<property 
        			name="driverClassName" 
        			value="com.mysql.cj.jdbc.Driver" />
@@ -24,16 +26,21 @@
        		<property 
        			name="password" 
        			value="1234" />
-       			
-       		<!-- Connection pool 설정 -->
-       		<!-- maximumPoolSize : 최대 커넥션 개수 -->
+       		-->
+       		
+       		<!-- Remote for Ubuntu -->
        		<property 
-       			name="maximumPoolSize" 
-       			value="20"/>
-       		<!-- minimumIdle : 최소 유휴 커넥션 개수 -->
+       			name="driverClassName" 
+       			value="com.mysql.cj.jdbc.Driver" />
        		<property 
-       			name="minimumIdle" 
-       			value="5"/>
+       			name="jdbcUrl" 
+       			value="jdbc:mysql://192.168.56.101:3306/db_library?serverTimezone=Asia/Seoul" />
+       		<property 
+       			name="username" 
+       			value="root" />
+       		<property 
+       			name="password" 
+       			value="1234" />
        			
        		<!-- Connection 설정 -->
        		<property 

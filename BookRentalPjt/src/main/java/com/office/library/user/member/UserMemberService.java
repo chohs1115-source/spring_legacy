@@ -7,5 +7,7 @@ public interface UserMemberService {
 	final static public int USER_ACCOUNT_CREATE_FAIL 	= -1;
 	
 	int createAccountConfirm(UserMemberDto userMemberDto);
+
+	String loginConfirm(UserMemberDto userMemberDto);
 	
 }
