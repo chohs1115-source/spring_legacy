@@ -1,5 +1,7 @@
 package com.office.library.book.user;
 
+import java.util.List;
+
 import javax.servlet.http.HttpSession;
 
 import org.springframework.stereotype.Controller;
@@ -35,16 +37,22 @@ public class BookController {
 	 * 도서 검색 확인
 	 */
 	@GetMapping("/searchBookConfirm")
-	public String searchBookConfirm(BookDto bookDto) {
+	public String searchBookConfirm(BookDto bookDto, Model model) {
 		System.out.println(CLASS_NAME.concat("searchBookConfirm()"));
 		
-		String nextPage = "";
+		String nextPage = "user/book/search_book";
+		
+		List<BookDto> bookDtos =
+				bookService.searchBookConfirm(bookDto);
+		
+		model.addAttribute("bookDtos", bookDtos);
 		
 		return nextPage;
+		
 	}
 	
 	/*
-	 * 도서 상세
+	 * 도서 상세	
 	 */
 	@GetMapping("/bookDetail")
 	public String bookDetail(@RequestParam int b_no, Model model) {
@@ -65,16 +73,16 @@ public class BookController {
 	 */
 	@GetMapping("/rentalBookConfirm")
 	public String rentalBookConfirm(
-			@RequestParam int b_no,
+			@RequestParam int b_no, 
 			HttpSession session) {
 		System.out.println(CLASS_NAME.concat("rentalBookConfirm()"));
-		
-		String nextPage = "/user/book/rental_book_ok";
+	
+		String nextPage = "user/book/rental_book_ok";
 		
 		Object obj = session.getAttribute("signInedUserMemberID");
-		if (obj == null)
+		if (obj == null) 
 			return "redirect:/user/member/loginForm";
-		
+
 		// 5, gildong
 		int u_m_no = userMemberService.getUserMemberNo(String.valueOf(obj));
 		int result = bookService.rentalBookConfirm(b_no, u_m_no);
@@ -83,6 +91,7 @@ public class BookController {
 			nextPage = "user/book/rental_book_ng";
 		
 		return nextPage;
+		
 	}
 	
 
